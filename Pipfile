@@ -1,0 +1,20 @@
+[[source]]
+name = "pypi"
+url = "https://pypi.org/simple"
+verify_ssl = true
+
+[requires]
+python_version = "3.11"
+
+[packages]
+PySide6 = ">=6.8,<6.10"
+websockets = ">=14,<16"
+numpy = ">=2.2,<2.5"
+scipy = ">=1.15,<1.17"
+matplotlib = "*"
+pandas = "*"
+
+[dev-packages]
+
+[scripts]
+app = "python -m your_entrypoint_if_needed"

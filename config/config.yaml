@@ -1,0 +1,44 @@
+# SSVEP Overlay Clicker — 既定設定
+# 設計仕様（キャンバス版）に準拠。ハッカソン中は以下の**固定値**は変更しないこと:
+#   - 周波数: [10, 12, 15, 20, 7.5, 6] Hz
+#   - 画面: 60 Hz 前提の整数フレーム
+#   - 窓/ホップ: 1.5 s / 0.25 s
+#   - SNR閾値: ≈6 dB、トップ-2位差: ≥1.5 dB、ヒステリシス: 0.3 s
+
+version: 1
+
+ws:
+  server:
+    host: "127.0.0.1"
+    port: 9414
+    path: "/v1"        # 外部アプリ/Decision双方がここに接続
+
+display:
+  refresh: 60          # 60Hz想定。120Hz環境ではアプリ側の切替APIで上書き可
+
+ssvep:
+  # ※固定セット（変更しない）
+  frequencies: [10.0, 12.0, 15.0, 20.0, 7.5, 6.0]
+  window_sec: 1.5
+  hop_sec: 0.25
+  hysteresis_sec: 0.3
+  snr:
+    threshold_db: 6.0
+    delta_top2_db: 1.5
+  duty_cycle: 0.5       # 0.4〜0.6の範囲でUI側が用いる
+  max_targets: 6        # 同時フリック上限
+
+device:
+  type: "unicorn"       # 将来: openbci/brainflow 等に差替可
+  unicorn:
+    serial: null        # 例: "UN-2025-XXXX"。nullは自動選択（先頭）
+    frames_per_read: 8  # 推奨: 8〜16
+    testsignal: false   # デモ時の内蔵テスト信号
+  line_hz: 0            # 0=ノッチ無効 / 50 or 60 を指定で有効化
+
+overlay:
+  theme:
+    low_luminance: true
+    contrast: "high"    # "high" or "normal"
+  telemetry: true       # テレメトリパネルを表示
+  confirm_anim_ms:
